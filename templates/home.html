@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Blog — Mustafa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static "css/home_style.css" %}">
+</head>
+<body>
+
+<!-- READING PROGRESS -->
+<div class="read-progress"><div class="read-progress-fill" id="readProgress"></div></div>
+
+<!-- NAV -->
+<nav>
+  <a href="portfolio_swapped.html" class="nav-logo">M.</a>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle">
+      <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a href="portfolio_swapped.html#blogs" class="back-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back to Blogs
+    </a>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<div class="blog-hero" id="blogHero">
+  <img id="heroImg" src="https://picsum.photos/seed/blogA/1400/420" alt="Blog Cover">
+  <div class="blog-hero-overlay"></div>
+  <div class="blog-hero-badge" id="heroBadge">Tutorial</div>
+</div>
+
+<!-- ARTICLE LAYOUT -->
+<div class="article-layout">
+
+  <!-- MAIN CONTENT -->
+  <article>
+    <header class="article-header">
+      <span class="article-category" id="articleCategory">Tutorial · Linux</span>
+      <h1 class="article-title" id="articleTitle">Complete OpenLDAP Setup Guide on Ubuntu 22.04</h1>
+
+      <!-- META ROW: Date LEFT — Author RIGHT -->
+      <div class="article-meta">
+        <div class="meta-date">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span id="articleDate">March 15, 2026</span>
+        </div>
+        <div class="meta-author">
+          <div class="author-info">
+            <span class="author-name" id="authorName">Mustafa</span>
+            <span class="author-role">Developer &amp; Educator</span>
+          </div>
+          <div class="author-avatar">
+            <img src="https://picsum.photos/seed/avatar/34/34" alt="Mustafa">
+          </div>
+        </div>
+      </div>
+
+      <!-- DIVIDER LINE with accent -->
+      <div class="article-divider"></div>
+
+      <!-- READING STATS -->
+      <div class="reading-stats">
+        <div class="stat-item"><strong id="readTime">8 min</strong>&nbsp;read</div>
+        <div class="stat-item"><strong>1,240</strong>&nbsp;words</div>
+        <div class="stat-item"><strong>Mar 2026</strong>&nbsp;published</div>
+        <div class="stat-item"><strong>Ubuntu 22.04</strong>&nbsp;version</div>
+      </div>
+    </header>
+
+    <!-- ARTICLE BODY -->
+    <div class="article-body" id="articleBody">
+
+      <p>OpenLDAP is the most widely used open-source implementation of the Lightweight Directory Access Protocol. In this guide, you will set up a fully working LDAP server on Ubuntu 22.04 from a completely clean install.</p>
+
+      <div class="callout">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body"><strong>Prerequisites:</strong> A fresh Ubuntu 22.04 server, sudo access, and a basic familiarity with the Linux terminal. That's all you need.</div>
+      </div>
+
+      <h2 id="step1">Step 1 — Install OpenLDAP Packages</h2>
+      <p>First, update your package index and install the required packages. The <code>slapd</code> package is the core LDAP daemon and <code>ldap-utils</code> provides client utilities.</p>
+      <pre><code>sudo apt update
+sudo apt install -y slapd ldap-utils</code></pre>
+      <p>During installation, you will be prompted to set an <strong>admin password</strong>. Choose a strong one and remember it — you will need it throughout this guide.</p>
+
+      <h2 id="step2">Step 2 — Configure the LDAP Server</h2>
+      <p>After installation, reconfigure <code>slapd</code> to set your domain and organisation name properly using the following command:</p>
+      <pre><code>sudo dpkg-reconfigure slapd</code></pre>
+      <p>Work through the prompts:</p>
+      <ul>
+        <li><strong>Omit OpenLDAP server configuration?</strong> → No</li>
+        <li><strong>DNS domain name:</strong> → <code>mustafa.dev</code> (or your domain)</li>
+        <li><strong>Organisation name:</strong> → Mustafa Portfolio</li>
+        <li><strong>Admin password:</strong> → your chosen password</li>
+        <li><strong>Remove database on purge?</strong> → No</li>
+        <li><strong>Move old database?</strong> → Yes</li>
+      </ul>
+
+      <img src="https://picsum.photos/seed/ldap-config/800/360" alt="OpenLDAP configuration prompt screenshot">
+
+      <h2 id="step3">Step 3 — Verify the Installation</h2>
+      <p>Check that the slapd service is running correctly:</p>
+      <pre><code>sudo systemctl status slapd</code></pre>
+      <p>You should see <strong>active (running)</strong> in green. Now verify your LDAP tree is accessible:</p>
+      <pre><code>sudo ldapsearch -Q -LLL -Y EXTERNAL -H ldapi:/// -b cn=config dn</code></pre>
+
+      <blockquote><p>"The best LDAP setup is the one your team can maintain confidently six months later."</p></blockquote>
+
+      <h2 id="step4">Step 4 — Add Your First Organisational Units</h2>
+      <p>Create a file called <code>base.ldif</code> to define the structure of your directory:</p>
+      <pre><code>dn: ou=users,dc=mustafa,dc=dev
+objectClass: organizationalUnit
+ou: users
+
+dn: ou=groups,dc=mustafa,dc=dev
+objectClass: organizationalUnit
+ou: groups</code></pre>
+      <p>Apply it with <code>ldapadd</code>:</p>
+      <pre><code>ldapadd -x -D "cn=admin,dc=mustafa,dc=dev" -W -f base.ldif</code></pre>
+
+      <h2 id="step5">Step 5 — Add a User Entry</h2>
+      <p>Create a <code>user.ldif</code> file for your first LDAP user:</p>
+      <pre><code>dn: uid=mustafa,ou=users,dc=mustafa,dc=dev
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Mustafa
+sn: Developer
+uid: mustafa
+uidNumber: 1001
+gidNumber: 1001
+homeDirectory: /home/mustafa
+loginShell: /bin/bash
+userPassword: {SSHA}yourhashedpassword</code></pre>
+
+      <div class="callout">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body"><strong>Security tip:</strong> Never store plaintext passwords in LDIF files. Always hash them using <code>slappasswd</code> first: <code>slappasswd -h {SSHA}</code></div>
+      </div>
+
+      <h2 id="step6">Step 6 — Test with ldapsearch</h2>
+      <p>Verify the user was added successfully:</p>
+      <pre><code>ldapsearch -x -LLL -H ldap:/// -b "ou=users,dc=mustafa,dc=dev" "(uid=mustafa)"</code></pre>
+      <p>If everything is working, you will see the full entry returned in LDIF format.</p>
+
+      <hr>
+      <p>You now have a fully working OpenLDAP server on Ubuntu 22.04 with your base structure and first user entry. The next step is enabling TLS for secure connections — covered in the next article in this series.</p>
+
+      <div class="article-tags">
+        <span class="atag">OpenLDAP</span>
+        <span class="atag">Linux</span>
+        <span class="atag">Ubuntu</span>
+        <span class="atag">Server</span>
+        <span class="atag">Tutorial</span>
+        <span class="atag">Bash</span>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="toc">
+      <div class="toc-title">In this article</div>
+      <div class="toc-list">
+        <div class="toc-item active" onclick="scrollToSection('step1')">1. Install OpenLDAP</div>
+        <div class="toc-item" onclick="scrollToSection('step2')">2. Configure Server</div>
+        <div class="toc-item" onclick="scrollToSection('step3')">3. Verify Install</div>
+        <div class="toc-item" onclick="scrollToSection('step4')">4. Add Org Units</div>
+        <div class="toc-item" onclick="scrollToSection('step5')">5. Add a User</div>
+        <div class="toc-item" onclick="scrollToSection('step6')">6. Test with ldapsearch</div>
+      </div>
+    </div>
+
+    <div class="share-box">
+      <div class="share-title">Share</div>
+      <div class="share-btns">
+        <button class="share-btn"><div class="share-btn-icon">in</div> LinkedIn</button>
+        <button class="share-btn"><div class="share-btn-icon">WA</div> WhatsApp</button>
+        <button class="share-btn" onclick="copyLink()"><div class="share-btn-icon">🔗</div> <span id="copyBtnText">Copy Link</span></button>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- MORE ARTICLES -->
+<div class="more-section">
+  <div class="more-inner">
+    <h2 class="more-title">More Articles</h2>
+    <div class="more-grid">
+      <div class="more-card" onclick="loadBlog('aes')">
+        <div class="more-card-img"><img src="https://picsum.photos/seed/blogB/400/140" alt="AES vs DES" loading="lazy"></div>
+        <div class="more-card-body">
+          <div class="more-card-cat">Security · Feb 2026</div>
+          <div class="more-card-title">AES vs DES — A Visual Comparison</div>
+        </div>
+      </div>
+      <div class="more-card" onclick="loadBlog('kotlin')">
+        <div class="more-card-img"><img src="https://picsum.photos/seed/blogC/400/140" alt="Kotlin Coroutines" loading="lazy"></div>
+        <div class="more-card-body">
+          <div class="more-card-cat">Android · Jan 2026</div>
+          <div class="more-card-title">Kotlin Coroutines Explained Simply</div>
+        </div>
+      </div>
+      <div class="more-card" onclick="loadBlog('factory')">
+        <div class="more-card-img"><img src="https://picsum.photos/seed/blogD/400/140" alt="Factory Pattern" loading="lazy"></div>
+        <div class="more-card-body">
+          <div class="more-card-cat">Architecture · Dec 2025</div>
+          <div class="more-card-title">Factory Method Pattern in Android</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-copy">© 2026 Mustafa. All rights reserved.</p>
+</footer>
+
+<script src="{% static "js/home_main.js" %}"></script>
+</body>
+</html>

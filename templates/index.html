@@ -1,0 +1,337 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mustafa — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static "css/index_style.css" %}">
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-inner"><div class="loader-text">{{user.first_name}}</div></div>
+</div>
+
+<!-- CURSOR GLOW -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="nav-link" onclick="closeMobile()">About</a>
+  <a href="#projects" class="nav-link" onclick="closeMobile()">Projects</a>
+  <a href="#blogs" class="nav-link" onclick="closeMobile()">Blogs</a>
+  <a href="#register" class="nav-link" onclick="closeMobile()">Register</a>
+  <a href="#contact" class="nav-link" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">M.</a>
+  <div class="nav-links">
+    <a href="#about" class="nav-link">About</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#blogs" class="nav-link">Blogs</a>
+    <a href="#register" class="nav-link">Register</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="container" style="display:contents">
+    <div style="grid-column:1;padding-left:clamp(1rem,4vw,3rem)">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <div class="eyebrow-dot"></div>
+          <span class="label">Available for work</span>
+        </div>
+        <div class="hero-title">
+          <div class="hero-title-inner display">Hi, I'm<br><em>{{user.first_name}}</em></div>
+        </div>
+        <p class="body-lg hero-subtitle" style="max-width:44ch">{{detail.short_desc}}</p>
+        <div class="hero-cta-row">
+          <a href="#projects" class="btn-primary">View Projects</a>
+          <a href="#register" class="btn-outline">Get In Touch</a>
+        </div>
+        <div class="hero-socials">
+          <a href="#contact" class="social-btn" title="Instagram">IG</a>
+          <a href="#contact" class="social-btn" title="LinkedIn">in</a>
+          <a href="#contact" class="social-btn" title="WhatsApp">WA</a>
+          <a href="#contact" class="social-btn" title="Email">@</a>
+        </div>
+      </div>
+    </div>
+    <div style="grid-column:2;padding-right:clamp(1rem,4vw,3rem)" class="hero-portrait">
+      <div class="portrait-wrap">
+        <img src="https://picsum.photos/seed/portrait42/840/1040" alt="Mustafa — Developer Portrait" width="420" height="520" loading="eager">
+        <div class="portrait-card">
+          <div class="portrait-stat">
+            <div class="portrait-stat-num display" style="font-size:1.8rem">5+</div>
+            <div class="portrait-stat-label">Years Exp.</div>
+          </div>
+          <div class="portrait-divider"></div>
+          <div class="portrait-stat">
+            <div class="portrait-stat-num display" style="font-size:1.8rem">30+</div>
+            <div class="portrait-stat-label">Projects</div>
+          </div>
+          <div class="portrait-divider"></div>
+          <div class="portrait-stat">
+            <div class="portrait-stat-num display" style="font-size:1.8rem">100+</div>
+            <div class="portrait-stat-label">Students</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="section-header">
+          <span class="label">01 — About Me</span>
+          <h2 class="h1">Building things<br><em>that matter.</em></h2>
+        </div>
+        <p class="body-lg" style="margin-bottom:1rem">{{detail.long_desc}}</p>
+        
+        <div class="about-tags">
+          {% for skill in skills %}
+            <span class="tag">{{skill.title}}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="label" style="margin-bottom:1.2rem">Technical Skills</div>
+        <div class="skills-list" id="skillsList">
+          {% for skill in skills %}
+          <div class="skill-row" data-pct="{{skill.percentage}}"><div class="skill-label-row"><span class="skill-name">{{skill.title}}</span><span class="skill-pct">92%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill"></div></div></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TIMELINE ── -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">02 — Journey</span>
+      <h2 class="h1">My Story</h2>
+    </div>
+    <div class="timeline-wrap">
+      <div class="tl-axis"><div class="tl-axis-fill" id="tlFill"></div>
+    </div>
+
+      {% for story in storys  %}
+      
+      {% if forloop.counter|divisibleby:2 %}
+        <div class="tl-row">
+          <div class="tl-side left"></div>
+          <div class="tl-cell-center tl-center">
+            <div class="tl-node" data-node></div>
+            <div class="tl-year-label">{{story.year}}</div>
+          </div>
+          <div class="tl-side right reveal-right">
+            <div class="tl-card">
+              <div class="tl-card-label">{{story.category}}</div>
+              <div class="tl-card-title">{{story.title}}</div>
+              <div class="tl-card-body">{{story.short_desc}}</div>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <div class="tl-row">
+          <div class="tl-side left reveal-left" style="justify-content:flex-end">
+            <div class="tl-card"><div class="tl-card-label">{{story.category}}</div><div class="tl-card-title">{{story.title}}</div><div class="tl-card-body">{{story.short_desc}}</div></div>
+          </div>
+          <div class="tl-cell-center tl-center"><div class="tl-node" data-node></div><div class="tl-year-label">{{story.year}}</div></div>
+          <div class="tl-side right"></div>
+        </div>
+      {% endif %}
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-header-row">
+        <div><span class="label">03 — Work</span><h2 class="h1" style="margin-top:.5rem">Featured Projects</h2></div>
+        <a href="#" class="view-all">View All →</a>
+      </div>
+    </div>
+
+    <div class="projects-layout">
+      <div class="projects-counter">
+        <div class="counter-num" id="projNum">01</div>
+        <div class="counter-total">/ 06</div>
+        <div class="counter-label">Project</div>
+      </div>
+      <div class="project-list" id="projectList">
+        
+        {% for project in projects %}
+          <div class="project-item reveal" data-index="{{forloop.counter}}">
+            {% if project.photo %}
+              <div class="project-thumb"><img src="{{project.photo.url}}" alt="Music App" width="100" height="75" loading="lazy"></div>
+            {% else %}
+              <div class="project-thumb"><img src="https://picsum.photos/seed/android1/200/150" alt="Music App" width="100" height="75" loading="lazy"></div>
+            {% endif %}
+            <div class="project-meta">
+              <div class="project-title">{{project.title}}</div>
+              <div class="project-desc">{{project.short_desc}}</div>
+              <div class="project-tags">
+                {% for skill in project.skill.all %}
+                  <span class="project-tag">{{skill.title}}</span>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="project-arrow">→</div>
+          </div>
+        {% endfor %}
+
+      
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BLOGS ── -->
+<section id="blogs">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-header-row">
+        <div><span class="label">04 — Writing</span><h2 class="h1" style="margin-top:.5rem">From the Blog</h2></div>
+        <a href="#" class="view-all">All Posts →</a>
+      </div>
+    </div>
+
+    <div class="blogs-grid reveal">
+      {% for blog in blogs %}
+        <div class="blog-card blog-featured">
+          {% if blog.photo %}
+            <div class="blog-img"><img src="{{blog.photo.url}}" alt="OpenLDAP Setup Guide" width="700" height="220" loading="lazy"></div>
+          {% else %}
+            <div class="blog-img"><img src="https://picsum.photos/seed/blog-feat/700/300" alt="OpenLDAP Setup Guide" width="700" height="220" loading="lazy"></div>
+          {% endif %}
+          <div class="blog-body">
+            <div class="blog-meta-row"><span class="blog-cat">{{blog.category}}</span><span class="blog-date">{{blog.created_at}}</span></div>
+            <div class="blog-title">{{blog.title}}</div>
+            <p class="blog-excerpt">{{blog.short_desc}}</p>
+          </div>
+        </div>
+      {% endfor %}
+      
+      
+    </div>
+  </div>
+</section>
+
+<!-- ── REGISTER / CONTACT ── -->
+<section id="register">
+  <div class="container">
+    <div class="register-grid">
+      <div class="register-copy reveal-left">
+        <span class="label">05 — Contact</span>
+        <h2 class="h1">Let's Work<br><em>Together</em></h2>
+        <p class="body-lg">Whether you need an Android app, a Linux solution, educational content, or just want to say hi — I'd love to hear from you.</p>
+        <div class="register-perks">
+          <div class="perk"><div class="perk-icon">📱</div><span>Android app development & consulting</span></div>
+          <div class="perk"><div class="perk-icon">🖥️</div><span>Linux server setup & administration</span></div>
+          <div class="perk"><div class="perk-icon">📚</div><span>Technical education & mentoring</span></div>
+          <div class="perk"><div class="perk-icon">🔐</div><span>Cybersecurity awareness training</span></div>
+        </div>
+      </div>
+      <div class="reveal-right" id="contact">
+
+        <form class="register-form" action="{%url 'submit_form' %}" method="POST">
+          {% csrf_token %}
+          <input type="hidden" name="user_slug" value="{{ user.slug }}">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fname">First Name</label>
+              <input class="form-input" id="fname" type="text" name="first_name" placeholder="Mustafa" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lname">Last Name</label>
+              <input class="form-input" id="lname" type="text" name="last_name" placeholder="Khan" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" id="email" type="email" name="email" placeholder="hello@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="subject">Subject</label>
+            <input class="form-input" id="subject" type="text" name="subject" placeholder="Project inquiry...">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Message</label>
+            <textarea class="form-input" id="message" name="message" placeholder="Tell me about your project..."></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="formBtn">Send Message</button>
+        </form>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-name">Mustafa.</div>
+      <p class="footer-tagline">Full-stack developer & educator<br>based in Pune, Maharashtra.</p>
+    </div>
+    <div class="footer-links-col">
+      <h4>Connect</h4>
+      <ul class="footer-link-list">
+        <li class="footer-link-item"><a href="#"><div class="footer-link-icon">IG</div> Instagram</a></li>
+        <li class="footer-link-item"><a href="#"><div class="footer-link-icon">in</div> LinkedIn</a></li>
+        <li class="footer-link-item"><a href="#"><div class="footer-link-icon">WA</div> WhatsApp</a></li>
+        <li class="footer-link-item"><a href="#"><div class="footer-link-icon">@</div> Email</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-col">
+      <h4>Site Stats</h4>
+      <div class="footer-counter-box">
+        <div class="visit-num" id="visitCount">0</div>
+        <div class="visit-label">Total Visits</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Mustafa. All rights reserved.</div>
+    <div class="footer-copy">Built with HTML · CSS · JS</div>
+  </div>
+</footer>
+
+<script src="{% static "js/index_main.js" %}"></script>
+</body>
+</html>
