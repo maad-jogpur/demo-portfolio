@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ blog.title }} — Mustafa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/index_style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/blog_detail.css' %}">
+</head>
+<body>
+
+<nav id="mainNav" class="scrolled">
+  <a href="/" class="nav-logo">M.</a>
+  <div class="nav-links">
+    <a href="/#blogs" class="nav-link">Back to Blogs</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle">
+      <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main class="blog-post-container">
+  <header class="post-header">
+    <div class="post-meta">
+      <span class="label">{{ blog.category }}</span>
+      <span class="divider">•</span>
+      <span class="label">{{ blog.created_at|date:"M d, Y" }}</span>
+    </div>
+    <h1 class="display post-title">{{ blog.title }}</h1>
+    <p class="body-lg post-intro">{{ blog.short_desc }}</p>
+  </header>
+
+  <div class="post-hero-img">
+    {% if blog.photo %}
+      <img src="{{ blog.photo.url }}" alt="{{ blog.title }}">
+    {% else %}
+      <img src="https://picsum.photos/seed/blog/1200/600" alt="Featured Image">
+    {% endif %}
+  </div>
+
+  <article class="post-content">
+    {{ blog.content}}
+  </article>
+
+  <section class="read-more">
+    <div class="container">
+        <div class="section-header">
+        <div class="section-header-row">
+            <div>
+            <span class="label">Keep Reading</span>
+            <h2 class="h2" style="margin-top:.5rem">Related <em>Articles</em></h2>
+            </div>
+            <a href="blog_index.html" class="view-all">Back to Blog →</a>
+        </div>
+        </div>
+
+        <div class="read-more-grid">
+        <a href="#" class="related-card">
+            <div class="related-img-wrap">
+            <img src="https://picsum.photos/seed/code/600/400" alt="Blog Thumbnail">
+            <div class="related-tag">Django</div>
+            </div>
+            <div class="related-content">
+            <span class="blog-date">April 05, 2026</span>
+            <h3 class="related-title">Building Scalable APIs with Django Rest Framework</h3>
+            <div class="related-link">Read Article <span>→</span></div>
+            </div>
+        </a>
+
+        <a href="#" class="related-card">
+            <div class="related-img-wrap">
+            <img src="https://picsum.photos/seed/server/600/400" alt="Blog Thumbnail">
+            <div class="related-tag">Linux</div>
+            </div>
+            <div class="related-content">
+            <span class="blog-date">March 28, 2026</span>
+            <h3 class="related-title">Hardening Ubuntu Server for Production Use</h3>
+            <div class="related-link">Read Article <span>→</span></div>
+            </div>
+        </a>
+
+        <a href="#" class="related-card">
+            <div class="related-img-wrap">
+            <img src="https://picsum.photos/seed/react/600/400" alt="Blog Thumbnail">
+            <div class="related-tag">React</div>
+            </div>
+            <div class="related-content">
+            <span class="blog-date">March 15, 2026</span>
+            <h3 class="related-title">Advanced State Management in React 19</h3>
+            <div class="related-link">Read Article <span>→</span></div>
+            </div>
+        </a>
+        </div>
+    </div>
+    </section>
+
+  <footer class="post-footer">
+    <div class="share-row">
+      <span class="label">Share this post</span>
+      <div class="share-links">
+        <a href="#" class="social-btn">TW</a>
+        <a href="#" class="social-btn">LI</a>
+        <a href="#" class="social-btn">WA</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="{% static 'js/index_main.js' %}"></script>
+</body>
+</html>

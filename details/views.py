@@ -42,3 +42,14 @@ def submit_form(request):
 
         return redirect('index',slug=user_slug)
     return redirect('/')
+
+
+def blog(request,pk):
+
+    blog = Blog.objects.get(pk=pk)
+
+    context={
+        'blog':blog
+    }
+    
+    return render(request,'blog_detail.html',context)

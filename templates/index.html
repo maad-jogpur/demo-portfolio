@@ -124,7 +124,7 @@
         <div class="label" style="margin-bottom:1.2rem">Technical Skills</div>
         <div class="skills-list" id="skillsList">
           {% for skill in skills %}
-          <div class="skill-row" data-pct="{{skill.percentage}}"><div class="skill-label-row"><span class="skill-name">{{skill.title}}</span><span class="skill-pct">92%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill"></div></div></div>
+          <div class="skill-row" data-pct="{{skill.percentage}}"><div class="skill-label-row"><span class="skill-name">{{skill.title}}</span><span class="skill-pct">{{skill.percentage}}%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill"></div></div></div>
           {% endfor %}
         </div>
       </div>
@@ -232,6 +232,7 @@
 
     <div class="blogs-grid reveal">
       {% for blog in blogs %}
+      <a href="{%url 'blog' blog.id%}">
         <div class="blog-card blog-featured">
           {% if blog.photo %}
             <div class="blog-img"><img src="{{blog.photo.url}}" alt="OpenLDAP Setup Guide" width="700" height="220" loading="lazy"></div>
@@ -244,6 +245,7 @@
             <p class="blog-excerpt">{{blog.short_desc}}</p>
           </div>
         </div>
+      </a>
       {% endfor %}
       
       

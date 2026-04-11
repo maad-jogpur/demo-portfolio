@@ -142,3 +142,7 @@ function toggleMobile(){
 function closeMobile(){
   document.getElementById('mobileMenu').classList.remove('open');
 }
+
+document.querySelectorAll('.related-card').forEach((card) => {
+    card.classList.add('reveal');
+});
